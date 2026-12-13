@@ -142,7 +142,7 @@ Do not invent gaps, systems, or obligations beyond those listed. Plain prose, no
             "https://openrouter.ai/api/v1/chat/completions",
             headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
             json={
-                "model": "qwen/qwen3-8b:free",
+                "model": "openrouter/free",
                 "max_tokens": 400,
                 "transforms": ["middle-out"],
                 "messages": [{"role": "user", "content": prompt}],
