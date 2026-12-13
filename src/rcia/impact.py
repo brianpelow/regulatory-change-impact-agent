@@ -118,13 +118,10 @@ class GapAnalyzer:
                     shared = control in PLATFORM_CONTROLS
                     already_funded = shared and control in funded
                     effort = (
-                        PLATFORM_ONBOARDING_WEEKS
-                        if already_funded
-                        else topic.effort_for(control)
+                        PLATFORM_ONBOARDING_WEEKS if already_funded else topic.effort_for(control)
                     )
                     rationale = (
-                        f"{topic.label} requires this control and the system does not "
-                        f"declare it."
+                        f"{topic.label} requires this control and the system does not declare it."
                     )
                     if already_funded:
                         rationale += (
@@ -133,8 +130,7 @@ class GapAnalyzer:
                         )
                     elif shared:
                         rationale += (
-                            " Shared platform control; later systems inherit it at "
-                            "onboarding cost."
+                            " Shared platform control; later systems inherit it at onboarding cost."
                         )
 
                     by_control[control] = Gap(

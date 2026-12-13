@@ -27,7 +27,6 @@ class RemediationPlanner:
         assessment.summary = self._summary(assessment, api_key)
         return assessment
 
-
     def _summary(self, assessment: Assessment, api_key: str) -> str:
         if api_key:
             text = _llm_summary(assessment, api_key)
@@ -113,12 +112,15 @@ def _llm_summary(assessment: Assessment, api_key: str) -> str:
         import httpx
 
         grouped = sequenced_gaps(assessment)
-        gap_lines = "\n".join(
-            f"- [{p.value}] {g.system_id}: {control_label(g.control)} "
-            f"({g.effort_weeks}w, {g.topic})"
-            for p in Priority
-            for g in grouped[p]
-        )[:2500] or "No gaps."
+        gap_lines = (
+            "\n".join(
+                f"- [{p.value}] {g.system_id}: {control_label(g.control)} "
+                f"({g.effort_weeks}w, {g.topic})"
+                for p in Priority
+                for g in grouped[p]
+            )[:2500]
+            or "No gaps."
+        )
 
         systems_line = ", ".join(i.system.system_id for i in assessment.affected) or "none"
 

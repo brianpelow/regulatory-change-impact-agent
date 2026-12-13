@@ -25,8 +25,12 @@ def main(
     inventory: Path = typer.Option(
         DEFAULT_INVENTORY, "--inventory", "-i", help="Path to a system inventory YAML file."
     ),
-    markdown: bool = typer.Option(False, "--markdown", "-m", help="Print markdown instead of tables."),
-    out: Path | None = typer.Option(None, "--out", "-o", help="Write the markdown assessment to a file."),
+    markdown: bool = typer.Option(
+        False, "--markdown", "-m", help="Print markdown instead of tables."
+    ),
+    out: Path | None = typer.Option(
+        None, "--out", "-o", help="Write the markdown assessment to a file."
+    ),
     include_advisory: bool = typer.Option(
         False, "--include-advisory", help="Also extract non-binding 'should' statements."
     ),
@@ -56,9 +60,7 @@ def main(
 
         immediate = [g for g in assessment.all_gaps if g.priority is Priority.IMMEDIATE]
         if immediate:
-            console.print(
-                f"[red]{len(immediate)} gap(s) require action within 30 days.[/]"
-            )
+            console.print(f"[red]{len(immediate)} gap(s) require action within 30 days.[/]")
             raise typer.Exit(code=1)
 
 

@@ -39,6 +39,8 @@ Regulatory documents declare what they cover. Guidance addressed to *"artificial
 
 Without scope detection, every document appears to bind every system and the assessment becomes a keyword sweep. Against the reference inventory, the AI governance sample correctly excludes three of seven systems: one with no model involved, one advisory tool, and one that is both.
 
+Documents also say what they do not cover. SR 26-2 (April 2026) applies to models broadly and places generative and agentic AI outside its scope. ScopeDetector reads exclusion sentences as well as applicability statements, and an exclusion narrows scope as surely as a qualifier does. The [model risk sample](./examples/regulations/model-risk-scope-exclusion.txt) follows that pattern: it reaches every AI system in the inventory except the generative one, and a test shows the same document reaches that system once the exclusion sentence is removed. Missing an exclusion overstates what a document binds, which is the failure scope detection exists to prevent.
+
 ## Why shared controls are priced once
 
 A decision record layer is not built four times for four systems. The first system that needs it funds the build; later systems inherit it at onboarding cost.
@@ -76,6 +78,7 @@ systems:
     criticality: consequential      # consequential | supporting | advisory
     uses_ai: true
     third_party: false
+    generative: false               # built on an LLM, or acts as an agent
     data_classes: [consumer_pii, credit_data]
     decision_types: [credit, underwriting]
     controls:
@@ -98,6 +101,8 @@ A scheduled agent re-runs every tracked document against the reference inventory
 ## Limitations
 
 This is an engineering planning aid, not legal advice. Obligation extraction is pattern-based: it finds sentences with binding modal verbs on recognized subjects, and will miss obligations expressed indirectly or through defined terms. Effort estimates are taxonomy defaults, not estimates for your codebase. A clean assessment means no gap against the encoded taxonomy, not that you are compliant.
+
+Scope detection recognizes a fixed set of phrasings. The third-party sample states its coverage as "this guidance addresses", which is not one of them, so it is assessed against every system, including the deterministic payments ledger.
 
 Treat the output as a starting point for a conversation with counsel and compliance, not a substitute for one.
 

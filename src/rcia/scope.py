@@ -54,6 +54,28 @@ CONSUMER_QUALIFIERS: tuple[str, ...] = (
     "household",
 )
 
+# Sentences that carve something out of scope. Documents increasingly say what
+# they do not cover; SR 26-2 (April 2026), for example, places generative and
+# agentic AI outside model risk guidance. An exclusion narrows scope as surely
+# as a qualifier does, and missing one overstates what a document binds.
+EXCLUSION_MARKERS: tuple[str, ...] = (
+    "not within the scope",
+    "outside the scope",
+    "outside of the scope",
+    "does not apply to",
+    "do not apply to",
+    "are excluded from",
+    "is excluded from",
+    "not covered by this",
+)
+
+GENERATIVE_QUALIFIERS: tuple[str, ...] = (
+    "generative",
+    "large language model",
+    "foundation model",
+    "agentic",
+)
+
 THIRD_PARTY_QUALIFIERS: tuple[str, ...] = (
     "third party",
     "third-party",
@@ -71,7 +93,9 @@ class DocumentScope:
     requires_consequential: bool = False
     requires_consumer_data: bool = False
     requires_third_party: bool = False
+    excludes_generative: bool = False
     statements: tuple[str, ...] = ()
+    exclusions: tuple[str, ...] = ()
 
     @property
     def is_scoped(self) -> bool:
@@ -82,6 +106,7 @@ class DocumentScope:
                 self.requires_consequential,
                 self.requires_consumer_data,
                 self.requires_third_party,
+                self.excludes_generative,
             )
         )
 
@@ -97,7 +122,10 @@ class DocumentScope:
             parts.append("consumer-facing data")
         if self.requires_third_party:
             parts.append("third-party supplied capabilities")
-        return "Scoped to: " + ", ".join(parts) + "."
+        text = "Scoped to: " + ", ".join(parts) + "." if parts else "Not narrowed by qualifiers."
+        if self.excludes_generative:
+            text += " Excludes generative and agentic AI."
+        return text
 
 
 class ScopeDetector:
@@ -108,17 +136,27 @@ class ScopeDetector:
     def run(self, text: str) -> DocumentScope:
         from rcia.extract import split_sentences
 
+        sentences = split_sentences(text)
+        exclusions = tuple(
+            s
+            for s in sentences
+            if any(m in s.lower() for m in EXCLUSION_MARKERS)
+            and any(q in s.lower() for q in GENERATIVE_QUALIFIERS)
+        )
         statements = [
-            s for s in split_sentences(text)
-            if any(marker in s.lower() for marker in SCOPE_MARKERS)
+            s
+            for s in sentences
+            if any(marker in s.lower() for marker in SCOPE_MARKERS) and s not in exclusions
         ]
 
-        if not statements:
+        if not statements and not exclusions:
             return DocumentScope()
 
         joined = " ".join(statements).lower()
 
         return DocumentScope(
+            excludes_generative=bool(exclusions),
+            exclusions=exclusions,
             requires_ai=any(q in joined for q in AI_QUALIFIERS),
             requires_consequential=any(q in joined for q in CONSEQUENTIAL_QUALIFIERS),
             requires_consumer_data=any(q in joined for q in CONSUMER_QUALIFIERS),
@@ -136,6 +174,9 @@ def system_in_scope(scope: DocumentScope, system: System) -> bool:
     """
     if not scope.is_scoped:
         return True
+
+    if scope.excludes_generative and system.generative:
+        return False
 
     if scope.requires_ai and not system.uses_ai:
         return False

@@ -1,0 +1,32 @@
+ILLUSTRATIVE SAMPLE -- NOT A REAL REGULATORY DOCUMENT
+This is a synthetic composite written to demonstrate scope exclusion.
+It does not reproduce or represent the text of any actual agency publication.
+Its scope section follows a pattern real guidance has used, for example SR 26-2
+(April 2026): broad coverage of models, with generative and agentic AI carved out.
+
+SUPERVISORY GUIDANCE ON MODEL RISK MANAGEMENT
+Reference: ILLUSTRATIVE-2026-04
+
+SECTION 1. SCOPE
+
+This guidance applies to models an institution uses in its business, including statistical, machine learning and rules-based models whose outputs inform decisions.
+
+Generative artificial intelligence and agentic artificial intelligence are not within the scope of this guidance. Institutions remain responsible for governing them under their broader risk management practices.
+
+SECTION 2. MODEL INVENTORY
+
+2.1 An institution must maintain an inventory of every model in use, recording its purpose, owner and current version.
+
+2.2 An institution shall assign each model a risk tier, and the depth of validation must be commensurate with that tier.
+
+SECTION 3. VALIDATION AND MONITORING
+
+3.1 An institution must validate each model before it is first used and shall revalidate it after any material change.
+
+3.2 An institution is required to monitor model performance in production and must document the thresholds that trigger review.
+
+SECTION 4. RECORDKEEPING
+
+4.1 An institution must retain records sufficient to identify the model version that produced each output used in a decision.
+
+4.2 Model documentation shall be retained for the life of the model and made available upon supervisory request.

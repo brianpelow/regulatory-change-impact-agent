@@ -131,7 +131,13 @@ TOPICS: tuple[Topic, ...] = (
             "adverse_action_workflow",
             "human_review_path",
         ),
-        applies_to_decisions=("credit", "underwriting", "eligibility", "pricing", "account_closure"),
+        applies_to_decisions=(
+            "credit",
+            "underwriting",
+            "eligibility",
+            "pricing",
+            "account_closure",
+        ),
         base_priority=Priority.IMMEDIATE,
         control_effort={
             "decision_record": 6,
@@ -349,9 +355,7 @@ TOPICS: tuple[Topic, ...] = (
 TOPICS_BY_KEY: dict[str, Topic] = {t.key: t for t in TOPICS}
 
 # Controls that are meaningful regardless of which topic surfaced them.
-ALL_CONTROLS: tuple[str, ...] = tuple(
-    sorted({c for t in TOPICS for c in t.required_controls})
-)
+ALL_CONTROLS: tuple[str, ...] = tuple(sorted({c for t in TOPICS for c in t.required_controls}))
 
 
 def topic_for(key: str) -> Topic | None:

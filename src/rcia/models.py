@@ -75,6 +75,7 @@ class System:
     description: str = ""
     uses_ai: bool = False
     third_party: bool = False
+    generative: bool = False  # built on a generative model (LLM) or acts as an agent
 
     def has_control(self, control: str) -> bool:
         return control in self.controls
