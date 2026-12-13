@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "regulatory-change-impact-agent"
-version = "0.1.0"
+version = "0.2.0"
 description = "Deterministic regulatory impact mapping and remediation planning for regulated engineering organizations"
 readme = "README.md"
 license = { text = "Apache-2.0" }

@@ -116,7 +116,9 @@ def render_markdown(assessment: Assessment) -> str:
     ]
 
     if assessment.obligations:
-        lines.extend(["## Obligations by domain", "", "| Domain | Obligations |", "|--------|-------------|"])
+        lines.extend(
+            ["## Obligations by domain", "", "| Domain | Obligations |", "|--------|-------------|"]
+        )
         counts: dict[str, int] = {}
         for o in assessment.obligations:
             counts[o.topic] = counts.get(o.topic, 0) + 1
@@ -171,10 +173,19 @@ def render_markdown(assessment: Assessment) -> str:
             lines.append("")
 
     if assessment.obligations:
-        lines.extend(["## Extracted obligations", "", "| ID | Domain | Obligation |", "|----|--------|------------|"])
+        lines.extend(
+            [
+                "## Extracted obligations",
+                "",
+                "| ID | Domain | Obligation |",
+                "|----|--------|------------|",
+            ]
+        )
         for o in assessment.obligations:
             topic = TOPICS_BY_KEY.get(o.topic)
-            lines.append(f"| {o.obligation_id} | {topic.label if topic else o.topic} | {o.short()} |")
+            lines.append(
+                f"| {o.obligation_id} | {topic.label if topic else o.topic} | {o.short()} |"
+            )
         lines.append("")
 
     lines.extend(

@@ -72,6 +72,7 @@ def parse_inventory(raw: object, source: str = "<inline>") -> list[System]:
                 description=str(entry.get("description", "")),
                 uses_ai=bool(entry.get("uses_ai", False)),
                 third_party=bool(entry.get("third_party", False)),
+                generative=bool(entry.get("generative", False)),
             )
         )
 

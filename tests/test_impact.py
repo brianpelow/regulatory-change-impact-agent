@@ -25,13 +25,17 @@ def test_scoped_topic_matches_on_decision_type(consequential_system: System) -> 
 
 
 def test_credit_system_impacted_by_fair_lending(consequential_system: System) -> None:
-    text = "A covered institution must conduct testing for disparate impact across prohibited bases."
+    text = (
+        "A covered institution must conduct testing for disparate impact across prohibited bases."
+    )
     impacts = assess(text, [consequential_system])
     assert "fair_lending" in impacts[0].topics
 
 
 def test_doc_search_not_impacted_by_fair_lending(advisory_system: System) -> None:
-    text = "A covered institution must conduct testing for disparate impact across prohibited bases."
+    text = (
+        "A covered institution must conduct testing for disparate impact across prohibited bases."
+    )
     impacts = assess(text, [advisory_system])
     assert "fair_lending" not in impacts[0].topics
 
@@ -93,9 +97,7 @@ def test_platform_control_priced_once_across_systems() -> None:
     ]
     impacts = assess(text, systems)
 
-    record_gaps = [
-        g for i in impacts for g in i.gaps if g.control == "decision_record"
-    ]
+    record_gaps = [g for i in impacts for g in i.gaps if g.control == "decision_record"]
     assert len(record_gaps) == 3
 
     efforts = sorted(g.effort_weeks for g in record_gaps)

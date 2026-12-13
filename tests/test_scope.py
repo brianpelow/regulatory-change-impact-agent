@@ -43,9 +43,7 @@ def test_detects_consequential_scope() -> None:
 
 
 def test_detects_third_party_scope() -> None:
-    scope = ScopeDetector().run(
-        "This guidance applies to capabilities supplied by a third party."
-    )
+    scope = ScopeDetector().run("This guidance applies to capabilities supplied by a third party.")
     assert scope.requires_third_party
 
 
@@ -81,9 +79,7 @@ def test_consequential_scope_excludes_advisory_system() -> None:
 
 
 def test_consumer_scope_excludes_internal_only_system() -> None:
-    scope = ScopeDetector().run(
-        "This guidance applies to systems processing consumer information."
-    )
+    scope = ScopeDetector().run("This guidance applies to systems processing consumer information.")
     assert not system_in_scope(scope, sys(data_classes=["internal_docs"]))
 
 

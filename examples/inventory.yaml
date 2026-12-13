@@ -7,6 +7,7 @@
 # criticality:    consequential | supporting | advisory
 # uses_ai:        does the system employ a model or automated decisioning
 # third_party:    is the capability supplied by an external vendor
+# generative:     is it built on a generative model (an LLM) or does it act as an agent
 # data_classes:   what the system processes
 # decision_types: what the system decides
 # controls:       what the system already has in place
@@ -104,8 +105,9 @@ systems:
     criticality: advisory
     uses_ai: true
     third_party: false
+    generative: true
     owner: developer-experience
-    description: Retrieval over internal engineering documentation.
+    description: Answers questions about internal engineering documentation using retrieval and a large language model.
     data_classes: [internal_docs]
     decision_types: []
     controls:
