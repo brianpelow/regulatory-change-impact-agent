@@ -1,6 +1,6 @@
 # Regulatory Impact Assessment: model-risk-scope-exclusion.txt
 
-**Date:** 2026-12-24  |  **Obligations:** 2  |  **Systems affected:** 5  |  **Estimated effort:** 12 engineer-weeks
+**Date:** 2026-12-25  |  **Obligations:** 2  |  **Systems affected:** 5  |  **Estimated effort:** 12 engineer-weeks
 
 **Applicability:** Scoped to: AI/ML systems. Excludes generative and agentic AI.
 
