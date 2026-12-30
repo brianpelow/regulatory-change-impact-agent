@@ -113,7 +113,7 @@ Treat the output as a starting point for a conversation with counsel and complia
 | [ai-regulation-tracker](https://github.com/brianpelow/ai-regulation-tracker) | Detects regulatory developments nightly -- the upstream half of this loop |
 | [ai-governance-framework](https://github.com/brianpelow/ai-governance-framework) | Why decision records and replay are the controls that matter |
 | [code-compliance-auditor](https://github.com/brianpelow/code-compliance-auditor) | Deterministic repository-level compliance scoring |
-| [orbit-platform](https://github.com/brianpelow/orbit-platform) | The control plane that enforces these controls at deploy time |
+| [image-governance-pipeline](https://github.com/brianpelow/image-governance-pipeline) | The control plane that enforces these controls at deploy time |
 
 ## License
 
