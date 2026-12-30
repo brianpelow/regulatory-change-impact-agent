@@ -129,3 +129,9 @@ def test_sample_document_scope_excludes_expected_systems() -> None:
     assert "internal-doc-search" in assessment.out_of_scope
     # Consequential AI credit system remains in scope
     assert "credit-decisioning-api" in {i.system.system_id for i in assessment.affected}
+
+
+def test_an_exclusion_does_not_narrow_scope_to_what_it_excludes() -> None:
+    scope = ScopeDetector().run("Consumer loans are outside the scope of this guidance entirely.")
+    assert not scope.requires_consumer_data
+    assert not scope.is_scoped
