@@ -45,7 +45,7 @@ class ImpactMapper:
         self,
         obligations: list[Obligation],
         systems: list[System],
-        scope: "DocumentScope | None" = None,
+        scope: DocumentScope | None = None,
     ) -> list[SystemImpact]:
         impacts: list[SystemImpact] = []
 

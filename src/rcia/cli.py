@@ -41,12 +41,13 @@ def main(
     """Produce an impact assessment and remediation plan."""
     try:
         assessment = assess_file(document, inventory, include_advisory=include_advisory)
-    except Exception as exc:  # noqa: BLE001 - surfaced directly to the user
+    except Exception as exc:
         console.print(f"[red]Assessment failed:[/] {exc}")
         raise typer.Exit(code=2) from exc
 
     if markdown:
-        console.print(render_markdown(assessment))
+        # Not console.print: Rich would read [text] as markup and wrap long lines.
+        typer.echo(render_markdown(assessment))
     else:
         render_terminal(assessment, console)
 

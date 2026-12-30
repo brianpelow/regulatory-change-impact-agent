@@ -8,7 +8,7 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
-from rcia.models import Assessment, Priority, PRIORITY_WINDOW
+from rcia.models import PRIORITY_WINDOW, Assessment, Priority
 from rcia.plan import effort_by_priority, sequenced_gaps
 from rcia.taxonomy import TOPICS_BY_KEY, control_label
 

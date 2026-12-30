@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## 2026-12-30
+
+### Fixed
+- "Consumer loans are outside the scope of this rule" was read as limiting the rule to consumer loans.
+- Markdown output lost text in square brackets and was wrapped at the terminal width.
+
+### Security
+- GitHub Actions are pinned to commit hashes, and workflows run with read-only tokens unless a job needs more.
+- The dependency lock file is committed, checked in CI and refreshed.
+
 ## [0.2.0] - 2026-12-13
 
 ### Added

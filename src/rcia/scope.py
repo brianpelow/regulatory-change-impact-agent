@@ -11,7 +11,6 @@ sweep. Without it, every document appears to bind every system.
 
 from __future__ import annotations
 
-
 from dataclasses import dataclass
 
 from rcia.models import Criticality, System
@@ -146,7 +145,11 @@ class ScopeDetector:
         statements = [
             s
             for s in sentences
-            if any(marker in s.lower() for marker in SCOPE_MARKERS) and s not in exclusions
+            if any(marker in s.lower() for marker in SCOPE_MARKERS)
+            # "Consumer loans are outside the scope of this rule" contains a scope
+            # marker, but it says what is excluded. Reading it as inclusion would
+            # narrow the document to exactly the thing it leaves out.
+            and not any(marker in s.lower() for marker in EXCLUSION_MARKERS)
         ]
 
         if not statements and not exclusions:
